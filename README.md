@@ -24,6 +24,14 @@ python app.py
 
 Then open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
+## Deploy Online (Render)
+
+1. Go to [https://dashboard.render.com/blueprints](https://dashboard.render.com/blueprints) and sign in with GitHub.
+2. Select **`samareshkumarlenka79-svg/shopora-ecommerce`** — Render will automatically detect `render.yaml` and configure Gunicorn, `SECRET_KEY`, and `COOKIE_SECURE`.
+3. Click **Apply** to publish your live HTTPS URL (e.g. `https://shopora-ecommerce.onrender.com`).
+
+> **Note:** On Render's free tier, the local SQLite database (`store.db`) resets when the instance restarts or redeploys, and automatically re-seeds the 10 products and demo account.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |

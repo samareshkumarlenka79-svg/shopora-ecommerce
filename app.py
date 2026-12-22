@@ -333,7 +333,7 @@ def init_db() -> None:
         for p in SEED_PRODUCTS:
             conn.execute(
                 """
-                INSERT INTO products (
+                INSERT OR IGNORE INTO products (
                     slug, name, category, price, compare_price, stock,
                     rating, review_count, badge, description, specs_json, image, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -355,19 +355,15 @@ def init_db() -> None:
                 ),
             )
 
-    demo_exists = conn.execute(
-        "SELECT 1 FROM users WHERE email = ?", ("demo@shopora.com",)
-    ).fetchone()
-    if demo_exists is None:
-        conn.execute(
-            "INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)",
-            (
-                "Demo Shopper",
-                "demo@shopora.com",
-                generate_password_hash("demo1234"),
-                now,
-            ),
-        )
+    conn.execute(
+        "INSERT OR IGNORE INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)",
+        (
+            "Demo Shopper",
+            "demo@shopora.com",
+            generate_password_hash("demo1234"),
+            now,
+        ),
+    )
 
     conn.commit()
     conn.close()
@@ -1051,4 +1047,6 @@ def api_order_detail(order_id: int):
 init_db()
 
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    port = int(os.environ.get("PORT", "5000"))
+    host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
+    app.run(debug=False, host=host, port=port)
