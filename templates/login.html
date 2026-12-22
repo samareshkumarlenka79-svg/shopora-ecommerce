@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Shopora{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container auth-grid">
+    <div class="auth-showcase">
+      <span class="eyebrow">Member Access</span>
+      <h1>Sign in for faster checkout &amp; order tracking.</h1>
+      <p>
+        Create an account to save your shopping cart across devices, place orders with live
+        inventory updates, and inspect your full order history anytime.
+      </p>
+      <ul class="auth-perks">
+        <li>Automatic cart sync when you sign in</li>
+        <li>Password hashing powered by Werkzeug security</li>
+        <li>Instant order confirmation receipts</li>
+      </ul>
+      {% if github_repo_url %}
+        <a href="{{ github_repo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light auth-gh-btn">
+          View Project on GitHub
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <div class="alert alert-error" id="authError" hidden></div>
+
+      <form id="loginForm" class="auth-form" data-next="{{ next_url }}">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign in</button>
+
+        <div class="demo-box">
+          <div>
+            <strong>Demo Account</strong>
+            <span class="muted">demo@shopora.com / demo1234</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="fillDemoBtn">Use demo</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="auth-form" data-next="{{ next_url }}" hidden>
+        <div class="field">
+          <label for="regName">Full name</label>
+          <input type="text" id="regName" name="name" placeholder="Alex Rivera" minlength="2" maxlength="80" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Email address</label>
+          <input type="email" id="regEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" name="password" placeholder="Minimum 6 characters" minlength="6" required autocomplete="new-password">
+            <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shopora — Modern Essentials Store{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body data-authenticated="{{ 'true' if current_user else 'false' }}">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">Shopora</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Shop</a>
+        {% if current_user %}
+          <a href="{{ url_for('orders_page') }}" class="nav-link {% if request.endpoint == 'orders_page' %}active{% endif %}">Orders</a>
+        {% endif %}
+        {% if github_repo_url %}
+          <a href="{{ github_repo_url }}" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+        {% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        {% if current_user %}
+          <div class="user-pill" title="{{ current_user.email }}">
+            <span class="avatar">{{ current_user.name[0]|upper }}</span>
+            <span class="user-name">{{ current_user.name.split(' ')[0] }}</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+        {% else %}
+          <a href="{{ url_for('login_page') }}" class="btn btn-ghost btn-sm">Sign in</a>
+        {% endif %}
+
+        {% block cart_button %}
+        <button type="button" class="btn btn-primary btn-sm cart-trigger" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+        {% endblock %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">S</span>
+          <span class="brand-text">Shopora</span>
+        </div>
+        <p class="footer-note">Full-stack Flask + SQLite e-commerce demo store.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('home') }}">Storefront</a>
+        <a href="{{ url_for('login_page') }}">Account / Login</a>
+        <a href="{{ url_for('orders_page') }}">Orders</a>
+        {% if github_repo_url %}
+          <a href="{{ github_repo_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-bar" id="shippingBar">
+      <p id="shippingText">Add items to unlock free shipping over $100.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="cartShipping">$0.00</span></div>
+      <div class="summary-row"><span>Est. Tax (8%)</span><span id="cartTax">$0.00</span></div>
+      <div class="summary-row summary-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <a href="{{ url_for('checkout_page') }}" class="btn btn-primary btn-block" id="checkoutBtn">
+        Proceed to Checkout
+      </a>
+    </div>
+  </aside>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

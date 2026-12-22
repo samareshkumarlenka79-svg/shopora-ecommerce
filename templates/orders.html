@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Order History — Shopora{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <a href="{{ url_for('home') }}" class="back-link">&larr; Back to shop</a>
+      <h1>Your Orders</h1>
+      <p class="muted">Track confirmed purchases and review receipts for {{ current_user.email }}.</p>
+    </div>
+
+    <div id="ordersList" class="orders-list">
+      <div class="muted">Loading orders...</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='orders.js') }}"></script>
+{% endblock %}

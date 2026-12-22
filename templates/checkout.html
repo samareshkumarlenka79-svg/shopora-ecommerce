@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Shopora{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <a href="{{ url_for('home') }}" class="back-link">&larr; Continue shopping</a>
+      <h1>Checkout</h1>
+    </div>
+
+    <div id="checkoutEmpty" class="empty-state" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Add some items before checking out.</p>
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Browse products</a>
+    </div>
+
+    <div id="checkoutLayout" class="checkout-grid" hidden>
+      <form id="checkoutForm" class="card form-card">
+        <div class="alert alert-error" id="checkoutError" hidden></div>
+
+        <h2>Shipping Information</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" required value="{{ current_user.name }}">
+          </div>
+          <div class="field">
+            <label for="email">Contact email</label>
+            <input type="email" id="email" required value="{{ current_user.email }}">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Street address</label>
+          <input type="text" id="address" placeholder="123 Market Street, Apt 4B" required>
+        </div>
+
+        <div class="field-row-3">
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="San Francisco" required>
+          </div>
+          <div class="field">
+            <label for="postalCode">Postal code</label>
+            <input type="text" id="postalCode" placeholder="94103" required>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" placeholder="United States" required>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <h2>Payment (Demo)</h2>
+        <p class="muted form-note">No real payment is charged. Only the last 4 digits are saved to your receipt.</p>
+        <div class="field">
+          <label for="cardNumber">Card number</label>
+          <input type="text" id="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cardExpiry">Expiry (MM/YY)</label>
+            <input type="text" id="cardExpiry" placeholder="12/28" maxlength="5" required>
+          </div>
+          <div class="field">
+            <label for="cardCvv">Security code</label>
+            <input type="text" id="cardCvv" inputmode="numeric" placeholder="123" maxlength="4" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn">Place Order</button>
+      </form>
+
+      <aside class="card summary-card">
+        <h2>Order Summary</h2>
+        <div id="checkoutItems" class="summary-items"></div>
+        <hr class="divider">
+        <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="coShipping">$0.00</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="coTax">$0.00</span></div>
+        <div class="summary-row summary-total"><span>Total</span><span id="coTotal">$0.00</span></div>
+      </aside>
+    </div>
+
+    <div id="orderConfirmation" class="card confirmation-card" hidden></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='checkout.js') }}"></script>
+{% endblock %}

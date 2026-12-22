@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Shopora — Modern Tech &amp; Everyday Essentials{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-card">
+    <div class="hero-copy">
+      <span class="eyebrow">New Season Collection</span>
+      <h1>Everyday gear, thoughtfully built.</h1>
+      <p>
+        Discover minimal audio, wearables, and workspace essentials with fast shipping,
+        secure checkout, and real-time order tracking.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-light">Browse Catalog</a>
+        {% if not current_user %}
+          <a href="{{ url_for('login_page') }}" class="btn btn-outline-light">Sign in / Register</a>
+        {% else %}
+          <a href="{{ url_for('orders_page') }}" class="btn btn-outline-light">View My Orders</a>
+        {% endif %}
+      </div>
+      <div class="hero-stats">
+        <div><strong>Free Shipping</strong><span>Orders over $100</span></div>
+        <div><strong>Secure Auth</strong><span>Hashed passwords</span></div>
+        <div><strong>SQLite Backend</strong><span>Live inventory</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/headphones.svg') }}" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="catalog-section" id="catalog">
+  <div class="container">
+    <div class="toolbar">
+      <div class="category-chips" id="categoryChips" role="tablist" aria-label="Product categories">
+        <button type="button" class="chip active" data-category="all">All</button>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+        </div>
+
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating_desc">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalog-meta">
+      <h2 id="catalogHeading">All Products</h2>
+      <span id="productCount" class="muted">Loading...</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <h3>No products matched your search</h3>
+      <p>Try clearing your filter or searching a different keyword.</p>
+      <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- Product Quick-View Modal -->
+<div class="modal-backdrop" id="productModalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="icon-btn modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+    <div class="modal-grid" id="modalContent"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='store.js') }}"></script>
+{% endblock %}
